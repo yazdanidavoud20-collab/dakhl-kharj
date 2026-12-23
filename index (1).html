@@ -109,7 +109,7 @@ function txForm(id,type){
 $('dlg').onclose=()=>{$('dlg').onclick=null};
 const add=(k,l)=>`<button data-a="${k}">➕ ${l}</button>`;
 const P={
- home(){const m=mtx();return monthBar()+hero('مانده این ماه ('+db.set.unit+')',money(of(m,'in')-of(m,'out')),`درآمد ${money(of(m,'in'))} ، هزینه ${money(of(m,'out'))}`)+card('💡 پیشنهاد','',tips()[0],1)+'<h2>آخرین تراکنش‌ها</h2>'+txs(m.slice(-5))},
+ home(){const m=mtx();return monthBar()+hero('مانده این ماه ('+db.set.unit+')',money(of(m,'in')-of(m,'out')),`درآمد ${money(of(m,'in'))} ، هزینه ${money(of(m,'out'))}`)+card('💡 پیشنهاد','',tips()[0],1)+'<h2>خرج به تفکیک دسته</h2>'+(cats()||card('هنوز خرجی در این ماه نیست',''))+'<h2>آخرین تراکنش‌ها</h2>'+txs(m.slice(-5))},
  tx:()=>monthBar()+txs(mtx()),
  assets(){const a=sum(db.assets,x=>x.qty*x.amt),b=sum(db.accs,bal);return hero('ارزش کل دارایی',money(a+b))+add('assets','دارایی')+db.assets.map((x,i)=>card(esc(x.name),money(x.qty*x.amt),n(x.qty)+' × '+money(x.amt),i,`data-e="assets:${x.id}"`)).join('')},
  reports(){const ms=[];let d=today();for(let i=0;i<6;i++){ms.push(d);const x=day(days(d)[0]);x.setDate(x.getDate()-1);d=iso(x)}
